@@ -161,7 +161,7 @@ class Setup {
 	static public function createGoroutines() {
 		final scheduler = new hxcoro.schedulers.GoScheduler();
 		final dispatcher = new hxcoro.dispatchers.GoroutineDispatcher(scheduler);
-		return new LoopSetup(scheduler, dispatcher);
+		return new LoopSetup(scheduler, dispatcher, dispatcher.wait);
 	}
 
 	#end
