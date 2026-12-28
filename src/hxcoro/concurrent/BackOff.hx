@@ -13,7 +13,7 @@ class BackOff {
 		#elseif cpp
 		cpp.vm.Gc.safePoint();
 		#elseif go
-		go.runtime.gosched();
+		go.Runtime.gosched();
 		#elseif eval
 		eval.vm.NativeThread.yield();
 		#elseif jvm
