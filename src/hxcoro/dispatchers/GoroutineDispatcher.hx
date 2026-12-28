@@ -43,10 +43,7 @@ class GoroutineDispatcher extends Dispatcher {
         }
 
         if (_running.sub(1) == 1) {
-            Syntax.select(
-                Select.send(_idle, true, () -> {}),
-                Select.defaultCase(() -> {})
-            );
+            _idle.trySend(true);
         }
     }
 
