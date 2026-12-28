@@ -153,15 +153,31 @@ class Setup {
 
 	#end
 
+	#if go
+
+	/**
+		Creates a setup with a `GoroutineDispatcher` and a `GoScheduler`.
+	**/
+	static public function createGoroutines() {
+		final scheduler = new hxcoro.schedulers.GoScheduler();
+		final dispatcher = new hxcoro.dispatchers.GoroutineDispatcher(scheduler);
+		return new LoopSetup(scheduler, dispatcher);
+	}
+
+	#end
+
 	/**
 		Creates the default setup for the current target, as used by `CoroRun.runWith`:
 
 		- C++ with `hxcpp_luv_io`: `createLuv()`
+		- Go: `createGoroutines()`
 		- JVM, C++ without `hxcpp_luv_io` and eval: `createThreadPool(10)`
 		- Other targets: `createTrampoline()`
 	**/
 	static public function createDefault() {
-		#if (cpp && hxcpp_luv_io)
+		#if (go)
+		return createGoroutines();
+		#elseif (cpp && hxcpp_luv_io)
 		return createLuv();
 		#elseif (jvm || cpp || interp)
 		return createThreadPool(10);
